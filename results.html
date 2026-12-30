@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results | BriefReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html">Brief<span>Ready</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="workspace.html">New analysis</a></div>
+  </nav>
+
+  <main class="container page">
+    <div class="page-heading">
+      <div><p class="eyebrow">STEP 02 / ANALYSIS</p><h1>Your clarity report.</h1><p class="lead">Review the extracted details, resolve uncertainty and prepare a draft brief.</p></div>
+      <span class="step-pill">02 — REVIEW</span>
+    </div>
+
+    <section class="summary-grid" id="summaryCards">
+      <article class="summary-card"><span>CONFIRMED</span><strong id="confirmedCount">0</strong><small>Stated in the request</small></article>
+      <article class="summary-card"><span>UNCLEAR</span><strong id="unclearCount">0</strong><small>Needs clarification</small></article>
+      <article class="summary-card"><span>MISSING</span><strong id="missingCount">0</strong><small>Not found in the request</small></article>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading"><div><p class="eyebrow">01 / ORIGINAL REQUEST</p><h2>Source wording</h2></div></div>
+      <blockquote id="sourceRequest"></blockquote>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading"><div><p class="eyebrow">02 / REQUIREMENT EXTRACTION</p><h2>What we found</h2><p class="muted">You can change each item's status after reviewing the evidence.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Requirement / detail</th><th>Evidence from request</th><th>Status</th></tr></thead><tbody id="requirementsBody"></tbody></table></div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading"><div><p class="eyebrow">03 / AMBIGUITY RADAR</p><h2>Words that need a definition</h2></div></div>
+      <div id="ambiguityList" class="ambiguity-list"></div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading"><div><p class="eyebrow">04 / CLARIFICATION</p><h2>Questions to ask the client</h2><p class="muted">Edit the questions before copying or sharing them.</p></div></div>
+      <div id="questionsList" class="questions-list"></div>
+      <button class="btn btn-outline" id="copyQuestions" type="button">Copy questions</button>
+    </section>
+
+    <section class="content-card brief-card">
+      <div class="section-heading"><div><p class="eyebrow">05 / OUTPUT</p><h2>Editable project brief</h2><p class="muted">This is a draft for human review, not a final client agreement.</p></div><span class="step-pill">DRAFT</span></div>
+      <label for="briefTitle">Project title</label><input id="briefTitle" type="text" value="Project Brief">
+      <label for="briefOverview">Project overview</label><textarea id="briefOverview" rows="3"></textarea>
+      <label for="briefRequirements">Requirements and deliverables</label><textarea id="briefRequirements" rows="7"></textarea>
+      <label for="briefPending">Pending decisions / To be confirmed</label><textarea id="briefPending" rows="5"></textarea>
+      <div class="checklist-heading"><h3>Review checklist</h3><span class="small muted">Tick items after checking them.</span></div>
+      <div id="checklist" class="checklist"></div>
+      <div class="form-actions output-actions"><button class="btn btn-outline" id="copyBrief" type="button">Copy brief</button><button class="btn" id="printBrief" type="button">Print / Save as PDF</button></div>
+    </section>
+    <div class="bottom-actions"><a class="text-link" href="workspace.html">← Analyse another request</a><a class="text-link" href="index.html">Back to home</a></div>
+    <p class="small muted disclaimer">BriefReady uses rule-based analysis in this MVP. Its output may miss context or classify a phrase incorrectly. Review all results before relying on them.</p>
+  </main>
+  <footer class="footer"><span class="brand">Brief<span>Ready</span></span><span>Team AXON</span></footer>
+</body>
+</html>
